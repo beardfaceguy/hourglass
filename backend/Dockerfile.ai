@@ -1,0 +1,54 @@
+FROM python:3.12-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies and security updates
+RUN apt-get update && apt-get upgrade -y && apt-get install -y \
+  gcc \
+  g++ \
+  git \
+  curl \
+  && apt-get clean \
+  && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements for AI services
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Install vLLM and related packages
+RUN pip install --no-cache-dir \
+  vllm==0.2.5 \
+  transformers==4.36.0 \
+  torch==2.1.1 \
+  accelerate
+
+# Create AI service directory
+RUN mkdir -p /app/ai_services
+
+# Copy AI service code
+COPY app/services/ai_service.py /app/ai_services/
+COPY app/core/config.py /app/core/
+
+# Create non-root user for security
+RUN useradd --create-home --shell /bin/bash app && chown -R app:app /app
+
+# Set environment variables
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+ENV MODEL_PATH=meta-llama/Llama-2-7b-chat-hf
+
+# Expose port
+EXPOSE 8001
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+  CMD curl -f http://localhost:8001/health || exit 1
+
+# Switch to non-root user
+USER app
+
+# Run the AI service
+CMD ["python", "-m", "uvicorn", "ai_services.ai_service:app", "--host", "0.0.0.0", "--port", "8001"]

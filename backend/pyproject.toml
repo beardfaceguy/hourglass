@@ -1,0 +1,44 @@
+[tool.basedpyright]
+include = ["app", "tests"]
+exclude = ["**/node_modules", "**/__pycache__", "**/migrations", "**/.venv", "**/venv"]
+
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+
+# Treat everything as an error
+reportMissingImports = "error"
+reportMissingTypeStubs = "error"
+reportUnknownArgumentType = "error"
+reportUnknownMemberType = "error"
+reportUnknownParameterType = "error"
+reportUnknownVariableType = "error"
+reportUndefinedVariable = "error"
+reportMissingTypeArgument = "error"
+reportUntypedFunctionDecorator = "error"
+reportUntypedClassDecorator = "error"
+reportUntypedBaseClass = "error"
+reportUntypedNamedTuple = "error"
+reportPrivateUsage = "error"
+reportConstantRedefinition = "error"
+reportDuplicateImport = "error"
+reportFunctionMemberAccess = "error"
+reportIncompatibleMethodOverride = "error"
+reportIncompatibleVariableOverride = "error"
+reportInconsistentConstructor = "error"
+reportUnusedCallResult = "error"
+reportUnusedClass = "error"
+reportUnusedFunction = "error"
+reportUnusedImport = "error"
+reportUnusedVariable = "error"
+reportWildcardImportFromLibrary = "error"
+reportUnusedExpression = "error"
+reportUnusedParameter = "error"
+reportCallInDefaultInitializer = "error"
+reportExplicitAny = "error"
+reportDeprecated = "error"
+reportUnannotatedClassAttribute = "error"
+reportImplicitOverride = "error"
+reportAny = "error"
+
+useLibraryCodeForTypes = true
+autoImportCompletions = true
